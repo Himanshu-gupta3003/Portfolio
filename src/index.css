@@ -1,0 +1,231 @@
+/* =========================
+   src/index.css — Compact Portfolio
+   ========================= */
+
+/* ----- Variables ----- */
+:root {
+  --bg: #fff;
+  --text: #333;
+  --accent: #4f46e5;
+  --muted: #666;
+  --radius: 10px;
+  --shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* ----- Reset / Base ----- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ----- Layout ----- */
+header {
+  background: #f8f8f8;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0.5rem 1rem; /* reduced */
+}
+
+header .container {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  margin: 0 8px; /* reduced spacing */
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+section {
+  padding: 2rem 1rem; /* reduced padding */
+  max-width: 900px;
+  margin: auto;
+}
+
+/* ----- Hero ----- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1rem; /* tighter */
+}
+
+.hero h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem; /* reduced */
+}
+
+.hero p {
+  font-size: 1rem;
+  margin-bottom: 1rem; /* reduced */
+}
+
+.hero img {
+  width: 140px; /* smaller */
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  margin-top: 1rem;
+}
+
+/* ----- Avatar Hover ----- */
+.hero img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* ----- Buttons ----- */
+button, .btn {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.5rem 1rem; /* smaller */
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+button:hover, .btn:hover {
+  background: #3730a3;
+}
+
+/* ----- Projects ----- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem; /* smaller gap */
+}
+
+.project-card {
+  border: 1px solid #ddd;
+  border-radius: var(--radius);
+  padding: 0.8rem; /* reduced */
+  transition: box-shadow 0.3s;
+}
+
+.project-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.project-card img {
+  border-radius: var(--radius);
+  margin-bottom: 0.5rem; /* smaller spacing */
+}
+
+/* ----- Skills ----- */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px; /* smaller gap */
+}
+
+.skill {
+  background: #f3f4f6;
+  padding: 0.3rem 0.6rem; /* reduced */
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* ----- Resume ----- */
+.resume a {
+  display: inline-block;
+  margin-top: 0.8rem;
+  text-decoration: underline;
+  color: var(--accent);
+}
+
+/* ----- Contact ----- */
+form {
+  display: grid;
+  gap: 0.8rem; /* reduced */
+  max-width: 450px;
+  margin: auto;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 0.5rem; /* smaller */
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: inherit;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* ----- Footer ----- */
+footer {
+  border-top: 1px solid #ddd;
+  text-align: center;
+  padding: 0.8rem; /* reduced */
+  font-size: 0.85rem;
+  background: #f9fafb;
+}
+
+/* ----- Responsive ----- */
+@media (min-width: 768px) {
+  .hero {
+    flex-direction: row;
+    text-align: left;
+    justify-content: space-between;
+    padding: 2rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.avatar {
+  width: 150px;                     /* slightly smaller */
+  height: 150px;
+  border-radius: 50%;              
+  object-fit: cover;               
+  border: 3px solid #fff;           /* thinner border */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2); /* lighter shadow */
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  margin: 0;                         /* remove extra margin */
+}
+
+.avatar:hover {
+  transform: scale(1.04);           /* smaller hover zoom */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.avatar.floating {
+  animation: float 4s ease-in-out infinite;
+}
